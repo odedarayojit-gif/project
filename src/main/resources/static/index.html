@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Authorized Security Audit Dashboard</title>
+	<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+	<header class="topbar">
+		<div>
+			<p class="eyebrow">Authorized checks only</p>
+			<h1>Security Audit Dashboard</h1>
+		</div>
+		<div class="status-pill" id="serviceStatus">Ready</div>
+	</header>
+
+	<main class="workspace">
+		<section class="panel input-panel" aria-labelledby="auditFormTitle">
+			<div class="section-heading">
+				<h2 id="auditFormTitle">Target</h2>
+				<p>Passive web checks and capacity planning for systems you own or have permission to test.</p>
+			</div>
+
+			<form id="auditForm" class="audit-form">
+				<label class="field">
+					<span>Website URL</span>
+					<input id="targetUrl" name="targetUrl" type="url" placeholder="https://example.com" required>
+				</label>
+
+				<div class="grid-fields">
+					<label class="field">
+						<span>Expected users</span>
+						<input id="expectedUsers" name="expectedUsers" type="number" min="10" max="100000" value="500">
+					</label>
+					<label class="field">
+						<span>Requests per user per minute</span>
+						<input id="requestsPerUserPerMinute" name="requestsPerUserPerMinute" type="number" min="1" max="120" value="6">
+					</label>
+					<label class="field">
+						<span>p95 latency budget ms</span>
+						<input id="p95BudgetMs" name="p95BudgetMs" type="number" min="100" max="30000" value="800">
+					</label>
+				</div>
+
+				<label class="check-row">
+					<input id="authorized" name="authorized" type="checkbox" required>
+					<span>I own this target or have written permission to test it.</span>
+				</label>
+
+				<div class="actions">
+					<button class="primary-button" type="submit">Run passive audit</button>
+					<button class="ghost-button" id="clearButton" type="button">Clear</button>
+				</div>
+			</form>
+		</section>
+
+		<section class="panel summary-panel" aria-labelledby="summaryTitle">
+			<div class="section-heading">
+				<h2 id="summaryTitle">Summary</h2>
+				<p id="summaryText">Paste an authorized URL to start.</p>
+			</div>
+			<div class="score-wrap">
+				<div class="score-ring" id="scoreRing">
+					<span id="scoreValue">--</span>
+				</div>
+				<div class="metric-list">
+					<div>
+						<span>Status</span>
+						<strong id="statusCode">--</strong>
+					</div>
+					<div>
+						<span>Response</span>
+						<strong id="responseTime">--</strong>
+					</div>
+					<div>
+						<span>Peak plan</span>
+						<strong id="peakRps">--</strong>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="panel findings-panel" aria-labelledby="findingsTitle">
+			<div class="section-heading">
+				<h2 id="findingsTitle">Findings</h2>
+				<p>Header, cookie, TLS, CORS, and page-signal review.</p>
+			</div>
+			<div class="findings-list" id="findingsList">
+				<div class="empty-state">No audit has been run yet.</div>
+			</div>
+		</section>
+
+		<section class="panel plan-panel" aria-labelledby="planTitle">
+			<div class="section-heading">
+				<h2 id="planTitle">Capacity Plan</h2>
+				<p>Safe load-test stages for staging or approved environments.</p>
+			</div>
+			<div id="loadPlan" class="plan-content">
+				<div class="empty-state">Capacity plan will appear with the audit result.</div>
+			</div>
+		</section>
+
+		<section class="panel signals-panel" aria-labelledby="signalsTitle">
+			<div class="section-heading">
+				<h2 id="signalsTitle">Technology Signals</h2>
+				<p>Passive clues from headers and sampled HTML.</p>
+			</div>
+			<div id="signalsList" class="tag-list">
+				<span class="muted">No signals yet.</span>
+			</div>
+		</section>
+	</main>
+
+	<script src="/app.js"></script>
+</body>
+</html>
